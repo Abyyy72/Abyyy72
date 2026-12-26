@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose declarative profile.config.json + Itachi image + live GitHub stats into animated SVGs."""
+"""Compose declarative profile.config.json + Itachi image + live GitHub stats into SVGs."""
 
 from __future__ import annotations
 
@@ -200,7 +200,7 @@ def heat_level(count: int, max_day: int) -> int:
 
 
 def sharingan_svg(cx: float, cy: float, r: float, t: dict) -> str:
-    """Render an animated vector 3-tomoe Sharingan emblem."""
+    """Render a vector 3-tomoe Sharingan emblem with slow ambient spin."""
     tomoes = []
     orbit_r = r * 0.55
     for deg in (270, 30, 150):
@@ -217,35 +217,28 @@ def sharingan_svg(cx: float, cy: float, r: float, t: dict) -> str:
         )
 
     return (
-        f'<g class="sharingan-boot">'
         f'<g class="sharingan-spin">'
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{t["sharingan_bg"]}" stroke="{t["sharingan_ring"]}" stroke-width="2"/>'
         f'<circle cx="{cx}" cy="{cy}" r="{r*0.56:.2f}" fill="none" stroke="{t["sharingan_ring"]}" stroke-width="1.2" opacity="0.85"/>'
         f'<circle cx="{cx}" cy="{cy}" r="{r*0.19:.2f}" fill="{t["sharingan_ring"]}"/>'
         + "".join(tomoes)
-        + "</g></g>"
+        + "</g>"
     )
 
 
-def panel_frame(x: int, y: int, w: int, h: int, t: dict, title: str = "", delay: float = 0.0) -> str:
-    """Draw a bordered bento container with animated border draw-in."""
-    perim = 2 * (w + h)
+def panel_frame(x: int, y: int, w: int, h: int, t: dict, title: str = "") -> str:
+    """Draw a static, crisp bento container with corner '+' ticks."""
     parts = [
         f'<g transform="translate({x},{y})">',
-        f'<rect x="0" y="0" width="{w}" height="{h}" fill="{t["panel_bg"]}"/>',
-        f'<rect class="border-draw" style="stroke-dasharray:{perim};stroke-dashoffset:{perim};animation-delay:{delay:.2f}s" '
-        f'x="0" y="0" width="{w}" height="{h}" fill="none" stroke="{t["border"]}" stroke-width="1"/>',
-        f'<g class="fade-in" style="animation-delay:{delay + 0.15:.2f}s">',
+        f'<rect x="0" y="0" width="{w}" height="{h}" fill="{t["panel_bg"]}" stroke="{t["border"]}" stroke-width="1"/>',
         f'<text x="6" y="13" class="mono" font-size="10" fill="{t["accent"]}">+</text>',
         f'<text x="{w - 13}" y="13" class="mono" font-size="10" fill="{t["accent"]}">+</text>',
         f'<text x="6" y="{h - 5}" class="mono" font-size="10" fill="{t["accent"]}" opacity="0.5">+</text>',
         f'<text x="{w - 13}" y="{h - 5}" class="mono" font-size="10" fill="{t["accent"]}" opacity="0.5">+</text>',
-        "</g>",
     ]
     if title:
         parts.append(
-            f'<text x="22" y="24" class="mono fade-in" style="animation-delay:{delay + 0.22:.2f}s" '
-            f'font-size="11" font-weight="600" fill="{t["text_muted"]}" letter-spacing="1.4">{html.escape(title)}</text>'
+            f'<text x="22" y="24" class="mono" font-size="11" font-weight="600" fill="{t["text_muted"]}" letter-spacing="1.4">{html.escape(title)}</text>'
         )
     parts.append("</g>")
     return "\n".join(parts)
@@ -258,16 +251,14 @@ def render_header(w: dict, cfg: dict, t: dict, _stats: dict, _ascii_cache: dict)
     role_tag = f"{p['role'].upper()} · {p['location'].upper()}"
     eyebrow = c.get("eyebrow", "// TSUKUYOMI.OS")
 
-    parts = [panel_frame(w["x"], w["y"], width, height, t, delay=0.0), f'<g transform="translate({w["x"]},{w["y"]})">']
+    parts = [panel_frame(w["x"], w["y"], width, height, t), f'<g transform="translate({w["x"]},{w["y"]})">']
     parts.append(
-        f'<text x="24" y="25" class="mono fade-in" style="animation-delay:0.15s" font-size="10" fill="{t["text_dim"]}" letter-spacing="1.5">{html.escape(eyebrow)}</text>'
-        f'<text x="24" y="54" class="sans slide-up" style="animation-delay:0.25s" font-size="25" font-weight="800" fill="{t["text"]}" letter-spacing="0.5">{html.escape(p["displayName"])}</text>'
-        f'<text x="24" y="73" class="mono fade-in" style="animation-delay:0.40s" font-size="12" fill="{t["accent"]}">@{html.escape(p["username"])}  <tspan fill="{t["text_dim"]}">//  "{html.escape(p["quote"])}"</tspan></text>'
-        f'<g class="fade-in" style="animation-delay:0.35s">'
+        f'<text x="24" y="25" class="mono" font-size="10" fill="{t["text_dim"]}" letter-spacing="1.5">{html.escape(eyebrow)}</text>'
+        f'<text x="24" y="54" class="sans" font-size="25" font-weight="800" fill="{t["text"]}" letter-spacing="0.5">{html.escape(p["displayName"])}</text>'
+        f'<text x="24" y="73" class="mono" font-size="12" fill="{t["accent"]}">@{html.escape(p["username"])}  <tspan fill="{t["text_dim"]}">//  "{html.escape(p["quote"])}"</tspan></text>'
         f'<rect x="{width - 314}" y="22" width="234" height="24" fill="{t["panel_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
         f'<text x="{width - 197}" y="38" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="{t["text_muted"]}">[ {html.escape(role_tag)} ]</text>'
         f'<text x="{width - 80}" y="68" text-anchor="end" class="mono" font-size="10.5" fill="{t["text_dim"]}">STATUS: <tspan fill="{t["accent"]}">{html.escape(p["status"])}</tspan></text>'
-        f'</g>'
     )
     if c.get("showSharingan", True):
         parts.append(sharingan_svg(width - 44, height / 2, 22, t))
@@ -276,6 +267,7 @@ def render_header(w: dict, cfg: dict, t: dict, _stats: dict, _ascii_cache: dict)
 
 
 def render_ascii_terminal(w: dict, cfg: dict, t: dict, _stats: dict, ascii_cache: dict) -> str:
+    """Render the Itachi ASCII terminal—the ONLY part that plays a slow rebuild animation."""
     p = cfg["profile"]
     c = w.get("config", {})
     width, height = w["width"], w["height"]
@@ -287,7 +279,7 @@ def render_ascii_terminal(w: dict, cfg: dict, t: dict, _stats: dict, ascii_cache
         ascii_cache[cache_key] = build_ascii_from_image(ROOT_DIR / src, cols=cols, rows=rows)
     ascii_lines = ascii_cache[cache_key]
 
-    parts = [panel_frame(w["x"], w["y"], width, height, t, delay=0.15), f'<g transform="translate({w["x"]},{w["y"]})">']
+    parts = [panel_frame(w["x"], w["y"], width, height, t), f'<g transform="translate({w["x"]},{w["y"]})">']
     parts.append(f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" fill="{t["terminal_bg"]}"/>')
     parts.append(f'<rect x="1" y="1" width="{width - 2}" height="28" fill="{t["terminal_bar"]}"/>')
     parts.append(f'<line x1="1" y1="29" x2="{width - 1}" y2="29" stroke="{t["border"]}" stroke-width="1"/>')
@@ -295,13 +287,13 @@ def render_ascii_terminal(w: dict, cfg: dict, t: dict, _stats: dict, ascii_cache
     parts.append(f'<circle cx="32" cy="15" r="4" fill="{t["accent_soft"]}"/>')
     parts.append('<circle cx="46" cy="15" r="4" fill="#52525b"/>')
     parts.append(
-        f'<text x="{width / 2 + 8:.0f}" y="19" text-anchor="middle" class="mono fade-in" style="animation-delay:0.25s" font-size="11" fill="{t["terminal_muted"]}">{html.escape(c.get("terminalTitle", "terminal"))}</text>'
+        f'<text x="{width / 2 + 8:.0f}" y="19" text-anchor="middle" class="mono" font-size="11" fill="{t["terminal_muted"]}">{html.escape(c.get("terminalTitle", "terminal"))}</text>'
     )
 
-    # Compiling status overlay while ASCII builds (0.2s -> 2.3s)
+    # Subtle status hint visible while the portrait reconstructs slowly (0.2s -> 5.8s)
     parts.append(
         f'<text x="200" y="172" text-anchor="middle" class="mono build-status" font-size="11" fill="{t["accent"]}">'
-        f'[ COMPILING itachi.sh :: RECONSTRUCTING PORTRAIT... ]</text>'
+        f'[ RECONSTRUCTING itachi.sh ... ]</text>'
     )
 
     inner_w = width - 28
@@ -311,11 +303,11 @@ def render_ascii_terminal(w: dict, cfg: dict, t: dict, _stats: dict, ascii_cache
     start_y = 40.0
     ascii_palette = t["ascii"]
 
-    # Staggered line-by-line ASCII materialization (0.30s -> 2.35s)
+    # Slow, deliberate line-by-line ASCII rebuild: 0.40s -> 6.40s (6.0 seconds total)
     total_rows = max(1, len(ascii_lines))
     for idx, runs in enumerate(ascii_lines):
         y_pos = start_y + idx * row_step
-        row_delay = 0.30 + (idx / total_rows) * 2.05
+        row_delay = 0.40 + (idx / total_rows) * 6.00
         tspans = [
             f'<tspan fill="{ascii_palette.get(bucket, ascii_palette["mid"])}">{html.escape(seg)}</tspan>'
             for bucket, seg in runs
@@ -326,14 +318,14 @@ def render_ascii_terminal(w: dict, cfg: dict, t: dict, _stats: dict, ascii_cache
             f'textLength="{inner_w}" lengthAdjust="spacing">{"".join(tspans)}</text>'
         )
 
-    # Laser scanline sweeping down synchronously with ASCII build
+    # Crimson scan beam sweeping down synchronously across 6.0 seconds (0.40s -> 6.40s)
     parts.append(
-        f'<rect class="scan-beam" x="10" y="34" width="{width - 20}" height="3" fill="{t["accent"]}"/>'
+        f'<rect class="scan-beam" x="10" y="34" width="{width - 20}" height="2.5" fill="{t["accent"]}"/>'
     )
 
     parts.append(f'<line x1="1" y1="{height - 28}" x2="{width - 1}" y2="{height - 28}" stroke="#27272a" stroke-width="1"/>')
     parts.append(
-        f'<text x="16" y="{height - 11}" class="mono fade-in" style="animation-delay:2.35s" font-size="11" fill="{t["accent"]}">'
+        f'<text x="16" y="{height - 11}" class="mono" font-size="11" fill="{t["accent"]}">'
         f'❯ <tspan fill="{t["terminal_muted"]}">whoami</tspan> '
         f'<tspan fill="{t["terminal_text"]}">{html.escape(p["whoami"])}</tspan> '
         f'<tspan fill="#71717a">{html.escape(p["whoamiTag"])}</tspan> '
@@ -347,7 +339,7 @@ def render_system_profile(w: dict, cfg: dict, t: dict, stats: dict, _ascii_cache
     p = cfg["profile"]
     width, height = w["width"], w["height"]
     parts = [
-        panel_frame(w["x"], w["y"], width, height, t, w.get("title", ""), delay=0.25),
+        panel_frame(w["x"], w["y"], width, height, t, w.get("title", "")),
         f'<g transform="translate({w["x"]},{w["y"]})">',
     ]
     specs = [
@@ -360,13 +352,13 @@ def render_system_profile(w: dict, cfg: dict, t: dict, stats: dict, _ascii_cache
         yy = 50 + i * 21
         dots = "." * max(3, 17 - len(k))
         parts.append(
-            f'<text x="22" y="{yy}" class="mono slide-right" style="animation-delay:{0.65 + i * 0.14:.2f}s" font-size="12" fill="{t["accent"]}">› '
+            f'<text x="22" y="{yy}" class="mono" font-size="12" fill="{t["accent"]}">› '
             f'<tspan fill="{t["text_muted"]}">{html.escape(k)}</tspan> '
             f'<tspan fill="{t["text_dim"]}">{dots}</tspan> '
             f'<tspan fill="{t["text"]}">{html.escape(v)}</tspan></text>'
         )
 
-    parts.append(f'<line class="fade-in" style="animation-delay:1.15s" x1="20" y1="130" x2="{width - 20}" y2="130" stroke="{t["border_subtle"]}" stroke-width="1"/>')
+    parts.append(f'<line x1="20" y1="130" x2="{width - 20}" y2="130" stroke="{t["border_subtle"]}" stroke-width="1"/>')
     tiles = [
         ("COMMITS (1Y)", str(stats["commits_1y"])),
         ("PUBLIC REPOS", str(stats["repo_count"])),
@@ -378,11 +370,9 @@ def render_system_profile(w: dict, cfg: dict, t: dict, stats: dict, _ascii_cache
     for i, (label, val) in enumerate(tiles):
         tx = 20 + i * (tile_w + tile_gap)
         parts.append(
-            f'<g class="pop-in" style="animation-delay:{1.25 + i * 0.10:.2f}s">'
             f'<rect x="{tx}" y="142" width="{tile_w}" height="46" fill="{t["panel_alt"]}" stroke="{t["border_subtle"]}" stroke-width="1"/>'
             f'<text x="{tx + 10}" y="160" class="mono" font-size="9" fill="{t["text_dim"]}">{label}</text>'
             f'<text x="{tx + 10}" y="179" class="mono" font-size="14" font-weight="700" fill="{t["text"] if i != 0 else t["accent"]}">{html.escape(val)}</text>'
-            f'</g>'
         )
     parts.append("</g>")
     return "\n".join(parts)
@@ -391,28 +381,24 @@ def render_system_profile(w: dict, cfg: dict, t: dict, stats: dict, _ascii_cache
 def render_tech_arsenal(w: dict, cfg: dict, t: dict, _stats: dict, _ascii_cache: dict) -> str:
     width, height = w["width"], w["height"]
     parts = [
-        panel_frame(w["x"], w["y"], width, height, t, w.get("title", ""), delay=0.35),
+        panel_frame(w["x"], w["y"], width, height, t, w.get("title", "")),
         f'<g transform="translate({w["x"]},{w["y"]})">',
     ]
-    pill_idx = 0
     for row_idx, group in enumerate(cfg["techArsenal"]):
         ry = 48 + row_idx * 27
         parts.append(
-            f'<text x="22" y="{ry}" class="mono fade-in" style="animation-delay:{1.45 + row_idx * 0.15:.2f}s" font-size="10.5" font-weight="600" fill="{t["text_dim"]}">{html.escape(group["category"])}</text>'
+            f'<text x="22" y="{ry}" class="mono" font-size="10.5" font-weight="600" fill="{t["text_dim"]}">{html.escape(group["category"])}</text>'
         )
         px = 104
         for item in group["items"]:
             name = item["name"]
             pw = max(66, len(name) * 8 + 26)
             parts.append(
-                f'<g class="pop-in" style="animation-delay:{1.55 + pill_idx * 0.08:.2f}s">'
                 f'<rect x="{px}" y="{ry - 14}" width="{pw}" height="20" fill="{t["pill_bg"]}" stroke="{t["border_subtle"]}" stroke-width="1"/>'
                 f'<circle cx="{px + 11}" cy="{ry - 4}" r="3.2" fill="{item["color"]}"/>'
                 f'<text x="{px + 20}" y="{ry}" class="mono" font-size="10.5" fill="{t["text"]}">{html.escape(name)}</text>'
-                f'</g>'
             )
             px += pw + 8
-            pill_idx += 1
     parts.append("</g>")
     return "\n".join(parts)
 
@@ -421,7 +407,7 @@ def render_language_telemetry(w: dict, _cfg: dict, t: dict, stats: dict, _ascii_
     width, height = w["width"], w["height"]
     max_langs = int(w.get("config", {}).get("maxLanguages", 5))
     parts = [
-        panel_frame(w["x"], w["y"], width, height, t, w.get("title", ""), delay=0.45),
+        panel_frame(w["x"], w["y"], width, height, t, w.get("title", "")),
         f'<g transform="translate({w["x"]},{w["y"]})">',
     ]
     langs = stats["top_langs"][:max_langs]
@@ -432,15 +418,12 @@ def render_language_telemetry(w: dict, _cfg: dict, t: dict, stats: dict, _ascii_
         for i, lang in enumerate(langs):
             ly = 49 + i * 23
             fill_w = max(4, round((lang["pct"] / 100.0) * bar_max))
-            delay = 1.85 + i * 0.12
             parts.append(
-                f'<g class="fade-in" style="animation-delay:{delay - 0.1:.2f}s">'
                 f'<circle cx="26" cy="{ly - 4}" r="3.5" fill="{lang["color"]}"/>'
                 f'<text x="36" y="{ly}" class="mono" font-size="11" fill="{t["text"]}">{html.escape(lang["name"])}</text>'
                 f'<rect x="132" y="{ly - 9}" width="{bar_max}" height="7" fill="{t["panel_alt"]}"/>'
-                f'<rect class="bar-grow" style="animation-delay:{delay:.2f}s" x="132" y="{ly - 9}" width="{fill_w}" height="7" fill="{lang["color"]}"/>'
+                f'<rect x="132" y="{ly - 9}" width="{fill_w}" height="7" fill="{lang["color"]}"/>'
                 f'<text x="{width - 22}" y="{ly}" text-anchor="end" class="mono" font-size="10.5" fill="{t["text_muted"]}">{lang["pct"]:.1f}%</text>'
-                f'</g>'
             )
     parts.append("</g>")
     return "\n".join(parts)
@@ -453,25 +436,21 @@ def render_contribution_pulse(w: dict, _cfg: dict, t: dict, stats: dict, _ascii_
     max_day = max((d.get("contributionCount", 0) for wk in weeks for d in wk.get("contributionDays", [])), default=0)
 
     parts = [
-        panel_frame(w["x"], w["y"], width, height, t, w.get("title", ""), delay=0.55),
+        panel_frame(w["x"], w["y"], width, height, t, w.get("title", "")),
         f'<g transform="translate({w["x"]},{w["y"]})">',
     ]
     grid_x, grid_y, cell, gap = 22, 42, 11, 4
     heat_colors = t["heat"]
 
     for wi, week in enumerate(weeks):
-        col_delay = 2.05 + wi * 0.04
-        parts.append(f'<g class="fade-in" style="animation-delay:{col_delay:.2f}s">')
         for di, day in enumerate(week.get("contributionDays", [])):
             lvl = heat_level(day.get("contributionCount", 0), max_day)
             cx = grid_x + wi * (cell + gap)
             cy = grid_y + di * (cell + gap)
             parts.append(f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2" fill="{heat_colors[lvl]}"/>')
-        parts.append("</g>")
 
     rx = grid_x + num_weeks * (cell + gap) + 16
     parts.append(
-        f'<g class="fade-in" style="animation-delay:2.65s">'
         f'<text x="{rx}" y="56" class="mono" font-size="10" fill="{t["text_dim"]}">TOTAL</text>'
         f'<text x="{rx}" y="75" class="mono" font-size="16" font-weight="700" fill="{t["accent"]}">{stats["total_contributions"]}</text>'
         f'<text x="{rx}" y="102" class="mono" font-size="10" fill="{t["text_dim"]}">PEAK DAY</text>'
@@ -480,7 +459,7 @@ def render_contribution_pulse(w: dict, _cfg: dict, t: dict, stats: dict, _ascii_
     )
     for i, hc in enumerate(heat_colors):
         parts.append(f'<rect x="{rx + 24 + i*10}" y="138" width="8" height="8" rx="1.5" fill="{hc}"/>')
-    parts.append("</g></g>")
+    parts.append("</g>")
     return "\n".join(parts)
 
 
@@ -489,7 +468,7 @@ def render_status_footer(w: dict, _cfg: dict, t: dict, _stats: dict, _ascii_cach
     label = w.get("config", {}).get("label", "AUTO-BUILT VIA GITHUB ACTIONS")
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return (
-        f'<g class="fade-in" style="animation-delay:2.75s" transform="translate({w["x"]},{w["y"]})">'
+        f'<g transform="translate({w["x"]},{w["y"]})">'
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="{t["panel_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
         f'<circle class="pulse-dot" cx="16" cy="{height / 2:.0f}" r="3.5" fill="{t["accent"]}"/>'
         f'<text x="27" y="{height / 2 + 4:.0f}" class="mono" font-size="10" fill="{t["text_muted"]}">{html.escape(label)}</text>'
@@ -512,48 +491,21 @@ SVG_ANIMATIONS = """
   .mono { font-family: 'Cascadia Mono', 'SFMono-Regular', 'Consolas', 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
   .sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
 
-  @keyframes borderDraw {
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes slideRight {
-    from { opacity: 0; transform: translateX(-10px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1); }
-  }
   @keyframes asciiRowIn {
-    0% { opacity: 0; transform: translateX(-5px); }
+    0% { opacity: 0; transform: translateX(-6px); }
     100% { opacity: 1; transform: translateX(0); }
   }
   @keyframes scanSweep {
     0% { opacity: 0; transform: translateY(0px); }
-    6% { opacity: 0.9; transform: translateY(0px); }
-    92% { opacity: 0.9; transform: translateY(266px); }
+    3% { opacity: 0.9; transform: translateY(0px); }
+    96% { opacity: 0.9; transform: translateY(266px); }
     100% { opacity: 0; transform: translateY(270px); }
   }
   @keyframes buildStatusFade {
     0% { opacity: 0; }
-    12% { opacity: 0.9; }
-    72% { opacity: 0.7; }
+    10% { opacity: 0.85; }
+    65% { opacity: 0.55; }
     100% { opacity: 0; }
-  }
-  @keyframes barGrow {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-  @keyframes sharinganBoot {
-    0% { opacity: 0; transform: scale(0.45) rotate(-180deg); }
-    100% { opacity: 1; transform: scale(1) rotate(0deg); }
   }
   @keyframes sharinganSpin {
     from { transform: rotate(0deg); }
@@ -568,19 +520,12 @@ SVG_ANIMATIONS = """
     50% { opacity: 0.35; }
   }
 
-  .border-draw { animation: borderDraw 0.65s ease-out forwards; }
-  .fade-in { opacity: 0; animation: fadeIn 0.45s ease-out forwards; }
-  .slide-up { opacity: 0; animation: slideUp 0.45s ease-out forwards; }
-  .slide-right { opacity: 0; animation: slideRight 0.4s ease-out forwards; }
-  .pop-in { opacity: 0; transform-box: fill-box; transform-origin: center; animation: popIn 0.35s ease-out forwards; }
-  .ascii-row { opacity: 0; animation: asciiRowIn 0.25s ease-out forwards; }
-  .scan-beam { opacity: 0; animation: scanSweep 2.15s linear 0.28s forwards; }
-  .build-status { opacity: 0; animation: buildStatusFade 1.5s ease-out 0.15s forwards; }
-  .bar-grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  .sharingan-boot { opacity: 0; transform-box: fill-box; transform-origin: center; animation: sharinganBoot 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
-  .sharingan-spin { transform-box: fill-box; transform-origin: center; animation: sharinganSpin 16s linear 0.9s infinite; }
-  .cursor-blink { animation: cursorBlink 1s steps(2, start) 2.4s infinite; }
-  .pulse-dot { animation: pulseDot 2.2s ease-in-out 2.8s infinite; }
+  .ascii-row { opacity: 0; animation: asciiRowIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .scan-beam { opacity: 0; animation: scanSweep 6.05s linear 0.38s forwards; }
+  .build-status { opacity: 0; animation: buildStatusFade 4.5s ease-out 0.15s forwards; }
+  .sharingan-spin { transform-box: fill-box; transform-origin: center; animation: sharinganSpin 18s linear infinite; }
+  .cursor-blink { animation: cursorBlink 1s steps(2, start) infinite; }
+  .pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; }
 """
 
 
@@ -607,7 +552,7 @@ def render_svg(theme_name: str, cfg: dict, stats: dict, ascii_cache: dict) -> st
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build animated profile SVGs from profile.config.json.")
+    parser = argparse.ArgumentParser(description="Build profile SVGs from profile.config.json.")
     parser.add_argument("--config", type=str, default=str(DEFAULT_CONFIG), help="Path to profile.config.json")
     parser.add_argument("--out-dir", type=str, default="dist", help="Output directory for built SVGs")
     parser.add_argument("--stats-file", type=str, default="", help="Optional local JSON file with GraphQL stats")
