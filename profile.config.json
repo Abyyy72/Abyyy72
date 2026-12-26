@@ -1,0 +1,191 @@
+{
+  "canvas": {
+    "width": 860,
+    "height": 654
+  },
+  "profile": {
+    "username": "Abyyy72",
+    "displayName": "HABIBURRAHMAN",
+    "role": "Informatics Student",
+    "location": "Indonesia",
+    "timezone": "UTC+7",
+    "focus": "Web Dev · Backend · REST API",
+    "mindset": "Focus • Flow • Resolve",
+    "quote": "Build quietly. Let the code speak.",
+    "status": "ACTIVE // LEARNING & BUILDING",
+    "whoami": "Habiburrahman",
+    "whoamiTag": "(Uchiha Mode)"
+  },
+  "techArsenal": [
+    {
+      "category": "FRONTEND",
+      "items": [
+        { "name": "HTML5", "color": "#e34c26" },
+        { "name": "CSS3", "color": "#3b82f6" },
+        { "name": "JavaScript", "color": "#facc15" }
+      ]
+    },
+    {
+      "category": "BACKEND",
+      "items": [
+        { "name": "Python", "color": "#38bdf8" },
+        { "name": "Node.js", "color": "#22c55e" },
+        { "name": "MySQL", "color": "#60a5fa" }
+      ]
+    },
+    {
+      "category": "TOOLS",
+      "items": [
+        { "name": "Git", "color": "#f97316" },
+        { "name": "GitHub", "color": "#a1a1aa" },
+        { "name": "VS Code", "color": "#38bdf8" }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "header",
+      "type": "header",
+      "x": 0,
+      "y": 0,
+      "width": 860,
+      "height": 86,
+      "visible": true,
+      "config": {
+        "eyebrow": "// TSUKUYOMI.OS :: PROFILE_NODE [0x72]",
+        "showSharingan": true
+      }
+    },
+    {
+      "id": "itachi-ascii",
+      "type": "ascii_terminal",
+      "x": 0,
+      "y": 98,
+      "width": 400,
+      "height": 336,
+      "visible": true,
+      "config": {
+        "terminalTitle": "abyyy72@tsukuyomi: ~/itachi.sh",
+        "sourceImage": "assets/itachi-source.jpg",
+        "cols": 102,
+        "rows": 47
+      }
+    },
+    {
+      "id": "system-profile",
+      "type": "system_profile",
+      "title": "[ SYSTEM // PROFILE.INF ]",
+      "x": 412,
+      "y": 98,
+      "width": 448,
+      "height": 202,
+      "visible": true
+    },
+    {
+      "id": "tech-arsenal",
+      "type": "tech_arsenal",
+      "title": "[ TECH ARSENAL ]",
+      "x": 412,
+      "y": 312,
+      "width": 448,
+      "height": 122,
+      "visible": true
+    },
+    {
+      "id": "language-telemetry",
+      "type": "language_telemetry",
+      "title": "[ LANGUAGE TELEMETRY ]",
+      "x": 0,
+      "y": 446,
+      "width": 360,
+      "height": 166,
+      "visible": true,
+      "config": {
+        "maxLanguages": 5
+      }
+    },
+    {
+      "id": "contribution-pulse",
+      "type": "contribution_pulse",
+      "title": "[ CONTRIBUTION PULSE // 24 WEEKS ]",
+      "x": 372,
+      "y": 446,
+      "width": 488,
+      "height": 166,
+      "visible": true,
+      "config": {
+        "weeks": 24
+      }
+    },
+    {
+      "id": "status-footer",
+      "type": "status_footer",
+      "x": 0,
+      "y": 622,
+      "width": 860,
+      "height": 28,
+      "visible": true,
+      "config": {
+        "label": "TSUKUYOMI.OS // AUTO-BUILT FROM CODE VIA GITHUB ACTIONS"
+      }
+    }
+  ],
+  "themes": {
+    "dark": {
+      "bg": "#070709",
+      "panel_bg": "#0c0c10",
+      "panel_alt": "#111117",
+      "border": "#27171b",
+      "border_subtle": "#1c1c24",
+      "accent": "#ff2a3c",
+      "accent_soft": "#991b1b",
+      "text": "#f4f4f5",
+      "text_muted": "#a1a1aa",
+      "text_dim": "#71717a",
+      "pill_bg": "#15151d",
+      "terminal_bg": "#0c0c10",
+      "terminal_bar": "#111117",
+      "terminal_text": "#f4f4f5",
+      "terminal_muted": "#a1a1aa",
+      "heat": ["#16161d", "#4c0d14", "#88131d", "#c81e2b", "#ff2a3c"],
+      "ascii": {
+        "crimson": "#ff2438",
+        "steel": "#93c5fd",
+        "hi": "#f4f4f5",
+        "mid": "#a1a1aa",
+        "lo": "#52525b",
+        "bg_char": "#27272a"
+      },
+      "sharingan_bg": "#dc2626",
+      "sharingan_ring": "#111115"
+    },
+    "light": {
+      "bg": "#f8fafc",
+      "panel_bg": "#ffffff",
+      "panel_alt": "#f1f5f9",
+      "border": "#e2d4d6",
+      "border_subtle": "#e2e8f0",
+      "accent": "#dc2626",
+      "accent_soft": "#ef4444",
+      "text": "#0f172a",
+      "text_muted": "#475569",
+      "text_dim": "#64748b",
+      "pill_bg": "#f8fafc",
+      "terminal_bg": "#0d0e12",
+      "terminal_bar": "#181920",
+      "terminal_text": "#f4f4f5",
+      "terminal_muted": "#a1a1aa",
+      "heat": ["#e2e8f0", "#fecaca", "#f87171", "#dc2626", "#991b1b"],
+      "ascii": {
+        "crimson": "#ff2438",
+        "steel": "#93c5fd",
+        "hi": "#f4f4f5",
+        "mid": "#a1a1aa",
+        "lo": "#52525b",
+        "bg_char": "#27272a"
+      },
+      "sharingan_bg": "#dc2626",
+      "sharingan_ring": "#18181b"
+    }
+  }
+}

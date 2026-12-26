@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg" />
-  <img src="./assets/profile-dark.svg" width="100%" alt="Abyyy72 — Itachi Tsukuyomi Profile Dashboard" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/profile-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/profile-light.svg" />
+  <img src="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/profile-dark.svg" width="100%" alt="Abyyy72 — Itachi Tsukuyomi Profile Dashboard" />
 </picture>
 
 <br/><br/>
