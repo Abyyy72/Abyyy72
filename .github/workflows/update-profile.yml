@@ -36,6 +36,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_profile.py --out-dir dist
 
+      - name: Generate Contribution Snake SVGs
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#ff2a3c&color_dots=#16161d,#4c0d14,#88131d,#c81e2b,#ff2a3c
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#dc2626&color_dots=#e2e8f0,#fecaca,#f87171,#dc2626,#991b1b
+
       - name: Publish rendered SVGs to output branch
         run: |
           cd dist
