@@ -91,9 +91,9 @@
 <text x="22" y="92" class="mono" font-size="12" fill="#ff2a3c">› <tspan fill="#a1a1aa">Focus</tspan> <tspan fill="#71717a">............</tspan> <tspan fill="#f4f4f5">Web Dev · Backend · REST API</tspan></text>
 <text x="22" y="113" class="mono" font-size="12" fill="#ff2a3c">› <tspan fill="#a1a1aa">Mindset</tspan> <tspan fill="#71717a">..........</tspan> <tspan fill="#f4f4f5">Focus • Flow • Resolve</tspan></text>
 <line x1="20" y1="130" x2="428" y2="130" stroke="#1c1c24" stroke-width="1"/>
-<rect x="20" y="142" width="96" height="46" fill="#111117" stroke="#1c1c24" stroke-width="1"/><text x="30" y="160" class="mono" font-size="9" fill="#71717a">COMMITS (1Y)</text><text x="30" y="179" class="mono" font-size="14" font-weight="700" fill="#ff2a3c">40</text>
+<rect x="20" y="142" width="96" height="46" fill="#111117" stroke="#1c1c24" stroke-width="1"/><text x="30" y="160" class="mono" font-size="9" fill="#71717a">COMMITS (1Y)</text><text x="30" y="179" class="mono" font-size="14" font-weight="700" fill="#ff2a3c">41</text>
 <rect x="124" y="142" width="96" height="46" fill="#111117" stroke="#1c1c24" stroke-width="1"/><text x="134" y="160" class="mono" font-size="9" fill="#71717a">PUBLIC REPOS</text><text x="134" y="179" class="mono" font-size="14" font-weight="700" fill="#f4f4f5">3</text>
-<rect x="228" y="142" width="96" height="46" fill="#111117" stroke="#1c1c24" stroke-width="1"/><text x="238" y="160" class="mono" font-size="9" fill="#71717a">CONTRIBUTIONS</text><text x="238" y="179" class="mono" font-size="14" font-weight="700" fill="#f4f4f5">44</text>
+<rect x="228" y="142" width="96" height="46" fill="#111117" stroke="#1c1c24" stroke-width="1"/><text x="238" y="160" class="mono" font-size="9" fill="#71717a">CONTRIBUTIONS</text><text x="238" y="179" class="mono" font-size="14" font-weight="700" fill="#f4f4f5">45</text>
 <rect x="332" y="142" width="96" height="46" fill="#111117" stroke="#1c1c24" stroke-width="1"/><text x="342" y="160" class="mono" font-size="9" fill="#71717a">SINCE</text><text x="342" y="179" class="mono" font-size="14" font-weight="700" fill="#f4f4f5">May 2026</text>
 </g>
 <g transform="translate(412,312)">
@@ -127,10 +127,10 @@
 <text x="22" y="24" class="mono" font-size="11" font-weight="600" fill="#a1a1aa" letter-spacing="1.4">[ LANGUAGE TELEMETRY ]</text>
 </g>
 <g transform="translate(0,446)">
-<circle cx="26" cy="45" r="3.5" fill="#e34c26"/><text x="36" y="49" class="mono" font-size="11" fill="#f4f4f5">HTML</text><rect x="132" y="40" width="172" height="7" fill="#111117"/><rect x="132" y="40" width="91" height="7" fill="#e34c26"/><text x="338" y="49" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">53.0%</text>
-<circle cx="26" cy="68" r="3.5" fill="#ff3e00"/><text x="36" y="72" class="mono" font-size="11" fill="#f4f4f5">Svelte</text><rect x="132" y="63" width="172" height="7" fill="#111117"/><rect x="132" y="63" width="49" height="7" fill="#ff3e00"/><text x="338" y="72" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">28.7%</text>
-<circle cx="26" cy="91" r="3.5" fill="#00B4AB"/><text x="36" y="95" class="mono" font-size="11" fill="#f4f4f5">Dart</text><rect x="132" y="86" width="172" height="7" fill="#111117"/><rect x="132" y="86" width="15" height="7" fill="#00B4AB"/><text x="338" y="95" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">8.5%</text>
-<circle cx="26" cy="114" r="3.5" fill="#f1e05a"/><text x="36" y="118" class="mono" font-size="11" fill="#f4f4f5">JavaScript</text><rect x="132" y="109" width="172" height="7" fill="#111117"/><rect x="132" y="109" width="14" height="7" fill="#f1e05a"/><text x="338" y="118" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">8.0%</text>
+<circle cx="26" cy="45" r="3.5" fill="#e34c26"/><text x="36" y="49" class="mono" font-size="11" fill="#f4f4f5">HTML</text><rect x="132" y="40" width="172" height="7" fill="#111117"/><rect x="132" y="40" width="90" height="7" fill="#e34c26"/><text x="338" y="49" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">52.3%</text>
+<circle cx="26" cy="68" r="3.5" fill="#ff3e00"/><text x="36" y="72" class="mono" font-size="11" fill="#f4f4f5">Svelte</text><rect x="132" y="63" width="172" height="7" fill="#111117"/><rect x="132" y="63" width="49" height="7" fill="#ff3e00"/><text x="338" y="72" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">28.3%</text>
+<circle cx="26" cy="91" r="3.5" fill="#00B4AB"/><text x="36" y="95" class="mono" font-size="11" fill="#f4f4f5">Dart</text><rect x="132" y="86" width="172" height="7" fill="#111117"/><rect x="132" y="86" width="14" height="7" fill="#00B4AB"/><text x="338" y="95" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">8.4%</text>
+<circle cx="26" cy="114" r="3.5" fill="#f1e05a"/><text x="36" y="118" class="mono" font-size="11" fill="#f4f4f5">JavaScript</text><rect x="132" y="109" width="172" height="7" fill="#111117"/><rect x="132" y="109" width="14" height="7" fill="#f1e05a"/><text x="338" y="118" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">7.9%</text>
 <circle cx="26" cy="137" r="3.5" fill="#3178c6"/><text x="36" y="141" class="mono" font-size="11" fill="#f4f4f5">TypeScript</text><rect x="132" y="132" width="172" height="7" fill="#111117"/><rect x="132" y="132" width="4" height="7" fill="#3178c6"/><text x="338" y="141" text-anchor="end" class="mono" font-size="10.5" fill="#a1a1aa">1.4%</text>
 </g>
 <g transform="translate(372,446)">
@@ -309,8 +309,8 @@
 <rect x="367" y="87" width="11" height="11" rx="2" fill="#16161d"/>
 <rect x="367" y="102" width="11" height="11" rx="2" fill="#16161d"/>
 <rect x="367" y="117" width="11" height="11" rx="2" fill="#16161d"/>
-<rect x="367" y="132" width="11" height="11" rx="2" fill="#16161d"/>
-<text x="398" y="56" class="mono" font-size="10" fill="#71717a">TOTAL</text><text x="398" y="75" class="mono" font-size="16" font-weight="700" fill="#ff2a3c">44</text><text x="398" y="102" class="mono" font-size="10" fill="#71717a">PEAK DAY</text><text x="398" y="121" class="mono" font-size="16" font-weight="700" fill="#f4f4f5">12</text>
+<rect x="367" y="132" width="11" height="11" rx="2" fill="#4c0d14"/>
+<text x="398" y="56" class="mono" font-size="10" fill="#71717a">TOTAL</text><text x="398" y="75" class="mono" font-size="16" font-weight="700" fill="#ff2a3c">45</text><text x="398" y="102" class="mono" font-size="10" fill="#71717a">PEAK DAY</text><text x="398" y="121" class="mono" font-size="16" font-weight="700" fill="#f4f4f5">12</text>
 <text x="398" y="146" class="mono" font-size="9" fill="#71717a">LOW</text>
 <rect x="422" y="138" width="8" height="8" rx="1.5" fill="#16161d"/>
 <rect x="432" y="138" width="8" height="8" rx="1.5" fill="#4c0d14"/>
