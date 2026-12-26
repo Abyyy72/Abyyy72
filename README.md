@@ -6,7 +6,15 @@
   <img src="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/profile-dark.svg" width="100%" alt="Abyyy72 — Itachi Tsukuyomi Profile Dashboard" />
 </picture>
 
-<br/><br/>
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/github-contribution-grid-snake.svg" />
+  <img src="https://raw.githubusercontent.com/Abyyy72/Abyyy72/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Abyyy72 Contribution Snake Animation" />
+</picture>
+
+<br/>
 
 <a href="https://github.com/Abyyy72">
   <img src="https://img.shields.io/badge/GitHub-Abyyy72-0c0c10?style=for-the-badge&logo=github&logoColor=ff2a3c&labelColor=18181b" alt="GitHub" />
